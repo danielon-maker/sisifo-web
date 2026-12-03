@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sísifo · Registro escolar para docentes</title>
+  <meta name="description" content="Sísifo es el registro escolar para docentes de primaria en México: lista, trabajos, exámenes y calificaciones en un solo lugar. Cada subida tiene su sentido.">
+  <meta name="theme-color" content="#123B50">
+  <link rel="icon" href="https://app.sisifo.mx/marca/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="https://app.sisifo.mx/marca/apple-touch-icon.png">
+  <link rel="canonical" href="https://sisifo.mx/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sísifo · Registro escolar para docentes">
+  <meta property="og:description" content="Lista, trabajos, exámenes y calificaciones en un solo lugar. Cada subida tiene su sentido.">
+  <meta property="og:image" content="https://app.sisifo.mx/marca/logo-correo.jpg">
+  <meta property="og:url" content="https://sisifo.mx/">
+  <meta property="og:locale" content="es_MX">
+  <link rel="preload" href="https://app.sisifo.mx/fuentes/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Inter"; src: url("https://app.sisifo.mx/fuentes/inter-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: "Cormorant Garamond"; src: url("https://app.sisifo.mx/fuentes/cormorant-italic-500.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+    :root {
+      --petroleo: #123B50; --petroleo-700: #1A4E69; --petroleo-100: #E1ECF1; --ambar: #E99A43; --ambar-700: #9A5A14;
+      --dorado: #F4C95D; --crema: #F7F4ED; --crema-2: #EFEAE0; --ink: #1B2A33; --muted: #5B6770; --line: #E6E0D3;
+      --serif: "Cormorant Garamond", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--crema); color: var(--ink); font: 400 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: var(--petroleo-700); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    :focus-visible { outline: 3px solid var(--ambar); outline-offset: 2px; border-radius: 6px; }
+
+    header.nav { position: sticky; top: 0; z-index: 10; background: rgba(247, 244, 237, .92); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid transparent; }
+    header.nav.sombra { border-bottom-color: var(--line); }
+    header.nav .wrap { display: flex; align-items: center; gap: 16px; height: 64px; }
+    .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--petroleo); font-weight: 800; letter-spacing: .14em; font-size: 15px; }
+    .marca img { width: 44px; height: auto; }
+    header.nav nav { margin-left: auto; display: flex; gap: 22px; align-items: center; }
+    header.nav nav a { text-decoration: none; color: var(--ink); font-size: 15px; font-weight: 500; }
+    header.nav nav a.oculto-movil { display: none; }
+    @media (min-width: 760px) { header.nav nav a.oculto-movil { display: inline; } }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 10px; font-weight: 600; text-decoration: none; transition: background-color .15s; border: 1px solid transparent; }
+    .btn.principal { background: var(--petroleo); color: #fff; }
+    .btn.principal:hover { background: var(--petroleo-700); }
+    .btn.acento { background: var(--ambar); color: var(--petroleo); }
+    .btn.acento:hover { background: #DF8A2E; }
+    .btn.borde { border-color: var(--line); color: var(--petroleo); background: #fff; }
+    .btn.chico { min-height: 40px; padding: 0 16px; font-size: 15px; }
+
+    .hero { position: relative; overflow: hidden; padding: 48px 0 80px; }
+    .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 46%; background: var(--petroleo); clip-path: polygon(0 62%, 16% 38%, 32% 56%, 50% 20%, 68% 50%, 84% 28%, 100% 48%, 100% 100%, 0 100%); opacity: .06; pointer-events: none; }
+    .hero .wrap { display: grid; gap: 36px; align-items: center; position: relative; z-index: 1; }
+    @media (min-width: 900px) { .hero .wrap { grid-template-columns: 1.05fr .95fr; } .hero { padding: 72px 0 110px; } }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.08; letter-spacing: -.025em; margin: 0 0 16px; color: var(--petroleo); font-weight: 750; }
+    .lema { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(1.35rem, 3vw, 1.7rem); color: var(--petroleo-700); margin: 0 0 18px; display: flex; align-items: center; gap: 12px; }
+    .lema::before, .lema::after { content: ""; height: 1px; width: 34px; background: var(--dorado); }
+    .hero p.intro { font-size: 1.1rem; color: var(--muted); margin: 0 0 26px; max-width: 34em; }
+    .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero .logo-grande { justify-self: center; width: min(420px, 82vw); height: auto; }
+
+    section { padding: 72px 0; }
+    section.alterna { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .titulo-sec { max-width: 640px; margin-bottom: 36px; }
+    .titulo-sec .eti { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 700; color: var(--ambar-700); }
+    .titulo-sec h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.15; letter-spacing: -.02em; margin: 8px 0 12px; color: var(--petroleo); }
+    .titulo-sec p { color: var(--muted); margin: 0; font-size: 1.05rem; }
+
+    .rejilla { display: grid; gap: 16px; }
+    @media (min-width: 640px) { .rejilla { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 980px) { .rejilla { grid-template-columns: repeat(3, 1fr); } }
+    .tarjeta { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+    section.alterna .tarjeta { background: var(--crema); }
+    .tarjeta .ico { width: 44px; height: 44px; border-radius: 11px; background: var(--petroleo-100); color: var(--petroleo-700); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+    .tarjeta .ico svg { width: 22px; height: 22px; }
+    .tarjeta h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--petroleo); }
+    .tarjeta p { margin: 0; color: var(--muted); font-size: .97rem; }
+
+    .pasos { counter-reset: paso; display: grid; gap: 16px; }
+    @media (min-width: 900px) { .pasos { grid-template-columns: repeat(4, 1fr); } }
+    .paso { position: relative; padding: 22px 20px 20px; border-left: 3px solid var(--ambar); background: #fff; border-radius: 0 12px 12px 0; }
+    .paso::before { counter-increment: paso; content: counter(paso); font-weight: 800; color: var(--ambar-700); font-size: 13px; letter-spacing: .1em; display: block; margin-bottom: 6px; }
+    .paso h3 { margin: 0 0 4px; font-size: 1rem; color: var(--petroleo); }
+    .paso p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+    .filosofia { background: var(--petroleo); color: #E7EEF1; text-align: center; }
+    .filosofia blockquote { margin: 0 auto; max-width: 760px; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.35; color: #fff; }
+    .filosofia p { max-width: 640px; margin: 18px auto 0; color: #B9D0DB; }
+    .filosofia .linea { width: 60px; height: 2px; background: var(--dorado); margin: 0 auto 22px; }
+
+    .lista-priv { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .lista-priv li { display: flex; gap: 12px; align-items: flex-start; }
+    .lista-priv li svg { flex: none; width: 22px; height: 22px; color: #1F7A55; margin-top: 2px; }
+    .dos-col { display: grid; gap: 28px; }
+    @media (min-width: 900px) { .dos-col { grid-template-columns: 1fr 1fr; } }
+    .caja { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+    .caja h3 { margin: 0 0 8px; color: var(--petroleo); }
+    .caja p { color: var(--muted); margin: 0 0 10px; }
+    .caja ol { color: var(--ink); padding-left: 20px; margin: 0 0 10px; }
+
+    .cta { text-align: center; }
+    .cta h2 { color: var(--petroleo); font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin: 0 0 10px; letter-spacing: -.02em; }
+    .cta p { color: var(--muted); margin: 0 0 24px; }
+    .cta .acciones { justify-content: center; }
+
+    footer { border-top: 1px solid var(--line); padding: 32px 0 44px; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+    footer .marca { font-size: 13px; }
+    footer .marca img { width: 34px; }
+    footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: auto; }
+    footer a { color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="marca" href="#inicio" aria-label="Sísifo, inicio"><img src="https://app.sisifo.mx/marca/isotipo.webp" alt="" width="44" height="29"><span>SÍSIFO</span></a>
+      <nav aria-label="Secciones">
+        <a class="oculto-movil" href="#funciones">Funciones</a>
+        <a class="oculto-movil" href="#privacidad">Privacidad</a>
+        <a class="oculto-movil" href="#contacto">Contacto</a>
+        <a class="btn principal chico" href="https://app.sisifo.mx/">Entrar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <p class="lema">Cada subida tiene su sentido</p>
+          <h1>El registro escolar que te ahorra la subida de todos los días.</h1>
+          <p class="intro">Sísifo reúne la lista, los trabajos, los exámenes y las calificaciones de tu grupo en un solo lugar. Hecho para docentes de primaria en México: en el celular o en la computadora.</p>
+          <div class="acciones">
+            <a class="btn acento" href="https://app.sisifo.mx/">Crear mi cuenta</a>
+            <a class="btn borde" href="#funciones">Ver qué hace</a>
+          </div>
+        </div>
+        <img class="logo-grande" src="https://app.sisifo.mx/marca/logo.webp" alt="Logotipo de Sísifo: una roca naranja frente a montañas azul petróleo y un camino con casillas marcadas" width="420" height="370">
+      </div>
+    </div>
+
+    <section id="funciones" class="alterna">
+      <div class="wrap">
+        <div class="titulo-sec">
+          <span class="eti">Funciones</span>
+          <h2>Todo lo que registras en la libreta, sin hacer cuentas.</h2>
+          <p>Capturas una vez y Sísifo calcula lo demás con los porcentajes que tú decides.</p>
+        </div>
+        <div class="rejilla">
+          <div class="tarjeta"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></div><h3>Pasar lista en segundos</h3><p>Asistió, faltó, retardo o justificada con un toque por alumno. Marca los días sin clase y consulta el historial.</p></div>
+          <div class="tarjeta"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><h3>Trabajos y entregas</h3><p>Registra cada actividad por materia y quién entregó, completo o a medias.</p></div>
+          <div class="tarjeta"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></div><h3>Exámenes y disciplina</h3><p>Aciertos de exámenes diagnósticos y trimestrales, puntos de disciplina y los conceptos extra que uses.</p></div>
+          <div class="tarjeta"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div><h3>Calificaciones automáticas</h3><p>Por campo formativo y por trimestre, con gráficas y un aviso de los alumnos que necesitan apoyo.</p></div>
+          <div class="tarjeta"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h6"/></svg></div><h3>Resumen por alumno</h3><p>Un resumen claro de cada alumno en PDF para compartir, y tus calificaciones en Excel.</p></div>
+          <div class="tarjeta"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7.5" r="3.5"/><path d="M3 20a7 7 0 0 1 9.5-6.5"/><circle cx="17.5" cy="17" r="4"/><path d="M17.5 15v2l1.3 1.3"/></svg></div><h3>Acceso para suplentes</h3><p>Dale a tu suplente un acceso temporal, solo por las fechas y con los permisos que elijas.</p></div>
+          <div class="tarjeta"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></div><h3>Calendario SEP</h3><p>Aplica las fechas oficiales de los trimestres y los días sin clase del ciclo escolar.</p></div>
+          <div class="tarjeta"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-6 9 6"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/><path d="M2 20h20"/></svg></div><h3>Tu escuela, ya registrada</h3><p>Busca tu escuela por nombre o clave de centro de trabajo en el catálogo oficial de la SEP.</p></div>
+          <div class="tarjeta"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>En el celular o la computadora</h3><p>Funciona en el navegador y se instala en la pantalla de inicio. Modo claro y oscuro.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="como">
+      <div class="wrap">
+        <div class="titulo-sec">
+          <span class="eti">Cómo empezar</span>
+          <h2>Listo en una tarde.</h2>
+        </div>
+        <div class="pasos">
+          <div class="paso"><h3>Crea tu cuenta</h3><p>Con tu nombre y tu correo. Te mandamos un enlace para confirmarlo.</p></div>
+          <div class="paso"><h3>Arma tu grupo</h3><p>Grado, grupo, ciclo escolar y tu escuela del catálogo de la SEP.</p></div>
+          <div class="paso"><h3>Pega tu lista</h3><p>Copia los nombres de tus alumnos y pégalos de una vez.</p></div>
+          <div class="paso"><h3>Empieza a registrar</h3><p>Lista, trabajos y exámenes. Las calificaciones se calculan solas.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="filosofia">
+      <div class="wrap">
+        <div class="linea"></div>
+        <blockquote>Cada subida tiene su sentido.</blockquote>
+        <p>Nuestro nombre viene del mito de Sísifo y de la idea de Albert Camus de imaginarlo feliz. El trabajo de todos los días no desaparece, pero puede pesar menos. Sísifo se encarga de lo repetitivo para que tu energía vaya a tus alumnos.</p>
+      </div>
+    </section>
+
+    <section id="privacidad" class="alterna">
+      <div class="wrap dos-col">
+        <div>
+          <div class="titulo-sec" style="margin-bottom:20px">
+            <span class="eti">Privacidad</span>
+            <h2>Los datos de tus alumnos, protegidos.</h2>
+            <p>Sísifo trata información de menores de edad, y la cuida en consecuencia.</p>
+          </div>
+          <ul class="lista-priv">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z"/><path d="m9 12 2 2 4-4"/></svg><span>Cada docente solo ve sus propios grupos. Un suplente solo ve el grupo y las fechas que le asignaste.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z"/><path d="m9 12 2 2 4-4"/></svg><span>La información viaja cifrada y la base de datos no está expuesta a internet.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z"/><path d="m9 12 2 2 4-4"/></svg><span>Los datos no se venden ni se usan para publicidad.</span></li>
+          </ul>
+          <p style="margin-top:20px"><a href="https://app.sisifo.mx/aviso-privacidad.html">Leer el aviso de privacidad completo</a></p>
+        </div>
+        <div class="caja" id="borrar-cuenta">
+          <h3>Borrar tu cuenta y tus datos</h3>
+          <p>Puedes borrar tu cuenta cuando quieras, desde la app:</p>
+          <ol>
+            <li>Entra a <a href="https://app.sisifo.mx/">app.sisifo.mx</a>.</li>
+            <li>Ve a <b>Más → Mi cuenta</b>.</li>
+            <li>Toca <b>Borrar mi cuenta</b> y escribe BORRAR para confirmar.</li>
+          </ol>
+          <p>Se borran tu cuenta, tus grupos con sus alumnos, asistencias y calificaciones, y los accesos de tus suplentes. No se puede deshacer. Si no puedes entrar, escríbenos al correo de contacto y lo hacemos por ti.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contacto">
+      <div class="wrap">
+        <h2>Empieza hoy tu ciclo con Sísifo.</h2>
+        <p>¿Dudas o sugerencias? Escríbenos a <a href="mailto:daniel.morenojobs@gmail.com">daniel.morenojobs@gmail.com</a>.</p>
+        <div class="acciones">
+          <a class="btn acento" href="https://app.sisifo.mx/">Crear mi cuenta</a>
+          <a class="btn principal" href="https://app.sisifo.mx/">Ya tengo cuenta: entrar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a class="marca" href="#inicio"><img src="https://app.sisifo.mx/marca/isotipo.webp" alt="" width="34" height="22"><span>SÍSIFO</span></a>
+      <span>© 2026 Sísifo · Guadalajara, Jalisco, México</span>
+      <nav aria-label="Enlaces legales">
+        <a href="https://app.sisifo.mx/aviso-privacidad.html">Aviso de privacidad</a>
+        <a href="#borrar-cuenta">Borrar mi cuenta</a>
+        <a href="mailto:daniel.morenojobs@gmail.com">Contacto</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    (function () { var n = document.getElementById('nav'); var f = function () { n.classList.toggle('sombra', window.scrollY > 8); }; window.addEventListener('scroll', f, { passive: true }); f(); })();
+  </script>
+</body>
+</html>
