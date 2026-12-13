@@ -33,6 +33,9 @@
       --vidrio-sombra: 0 8px 28px rgba(18, 59, 80, .14);
       --vidrio-radio: 22px;
       --fondo-ambar: rgba(233, 154, 67, .45); --fondo-petroleo: rgba(36, 98, 127, .22);
+      /* Botones de vidrio: no llevan desenfoque propio, así nunca hay un filtro dentro de otro */
+      --boton-borde: rgba(18, 59, 80, .18); --boton-brillo: rgba(255, 255, 255, .45);
+      --boton-sombra: 0 4px 14px rgba(18, 59, 80, .14);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; background: var(--bg); }
@@ -47,8 +50,11 @@
     .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
     :focus-visible { outline: 3px solid var(--ambar); outline-offset: 2px; border-radius: 6px; }
 
-    header.nav { position: sticky; top: 0; z-index: 10; background: rgba(247, 244, 237, .92); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid transparent; }
-    header.nav.sombra { border-bottom-color: var(--line); }
+    /* La barra usa el vidrio fuerte: al desplazar pasa sobre la franja petróleo y el texto debe seguir legible */
+    header.nav { position: sticky; top: 0; z-index: 10; background: var(--vidrio-fondo-fuerte); border-bottom: 1px solid transparent;
+      -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%); }
+    header.nav.sombra { border-bottom-color: var(--vidrio-borde); box-shadow: var(--vidrio-sombra); }
+    header.nav a:focus-visible, .btn:focus-visible { outline-color: var(--ambar-700); }
     header.nav .wrap { display: flex; align-items: center; gap: 16px; height: 64px; }
     .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--petroleo); font-weight: 800; letter-spacing: .14em; font-size: 15px; }
     .marca img { width: 44px; height: auto; }
@@ -57,12 +63,14 @@
     header.nav nav a.oculto-movil { display: none; }
     @media (min-width: 760px) { header.nav nav a.oculto-movil { display: inline; } }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 10px; font-weight: 600; text-decoration: none; transition: background-color .15s; border: 1px solid transparent; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: background-color .15s; border: 1px solid transparent; box-shadow: inset 0 1px 0 var(--boton-brillo), var(--boton-sombra); }
+    .btn:focus-visible { border-radius: 999px; }
     .btn.principal { background: var(--petroleo); color: #fff; }
     .btn.principal:hover { background: var(--petroleo-700); }
     .btn.acento { background: var(--ambar); color: var(--petroleo); }
     .btn.acento:hover { background: #DF8A2E; }
-    .btn.borde { border-color: var(--line); color: var(--petroleo); background: #fff; }
+    .btn.borde { border-color: var(--boton-borde); color: var(--petroleo); background: var(--vidrio-fondo-fuerte); }
+    .btn.borde:hover { background: var(--vidrio-solido); }
     .btn.chico { min-height: 40px; padding: 0 16px; font-size: 15px; }
 
     .hero { position: relative; overflow: hidden; padding: 48px 0 80px; }
@@ -147,16 +155,64 @@
     footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: auto; }
     footer a { color: var(--muted); }
 
-    /* Sin desenfoque: superficie casi opaca y bordes visibles. La clase .sin-desenfoque va en <html> */
-    html.sin-desenfoque .panel { background: var(--vidrio-solido); border-color: var(--vidrio-borde-solido); -webkit-backdrop-filter: none; backdrop-filter: none; }
-    html.sin-desenfoque { --vidrio-borde: var(--line); }
+    /* Sin desenfoque: superficies sólidas y bordes visibles. Los tres bloques hacen lo mismo:
+       1) la clase .sin-desenfoque en <html> (la pone el script por bajo rendimiento, o a mano para probar),
+       2) navegador sin backdrop-filter y 3) menos transparencia o menos movimiento en el sistema */
+    html.sin-desenfoque { --vidrio-borde: var(--line); --boton-borde: var(--line); --boton-brillo: transparent; --boton-sombra: 0 0 transparent; }
+    html.sin-desenfoque :is(header.nav, .panel) { background: var(--vidrio-solido); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    html.sin-desenfoque .panel { border-color: var(--vidrio-borde-solido); }
+    html.sin-desenfoque .btn.borde { background: #fff; }
     html.sin-desenfoque .plan.destacado { border-color: var(--ambar); }
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      :root { --vidrio-borde: var(--line); }
-      .panel { background: var(--vidrio-solido); }
+      :root { --vidrio-borde: var(--line); --boton-borde: var(--line); --boton-brillo: transparent; --boton-sombra: 0 0 transparent; }
+      header.nav, .panel { background: var(--vidrio-solido); }
+      .btn.borde { background: #fff; }
+    }
+    @media (prefers-reduced-transparency: reduce), (prefers-reduced-motion: reduce) {
+      :root { --vidrio-borde: var(--line); --boton-borde: var(--line); --boton-brillo: transparent; --boton-sombra: 0 0 transparent; }
+      header.nav, .panel { background: var(--vidrio-solido); -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .btn.borde { background: #fff; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
   </style>
+  <script>
+    /* Bajo rendimiento, mismo criterio que la app: muestras de 60 fotogramas medidas solo mientras se desplaza.
+       Una muestra es lenta si 15 o más pasan de 40 ms; con 2 lentas seguidas se quita el desenfoque
+       hasta cerrar la pestaña (sessionStorage: sisifo_vidrio_lento). */
+    (function () {
+      var raiz = document.documentElement, CLAVE = 'sisifo_vidrio_lento';
+      try { if (sessionStorage.getItem(CLAVE) === '1') { raiz.classList.add('sin-desenfoque'); return; } } catch (e) { /* sin almacenamiento */ }
+      var midiendo = false, ultimoScroll = 0, antes = 0, total = 0, lentos = 0, muestrasLentas = 0, apagado = false;
+      // Si ya no hay desenfoque (sin soporte o por preferencias), no hay nada que medir
+      function hayVidrio() {
+        var n = document.getElementById('nav'); if (!n) return false;
+        var s = getComputedStyle(n), f = s.backdropFilter || s.webkitBackdropFilter;
+        return !!f && f !== 'none';
+      }
+      function fotograma(ahora) {
+        var t = ahora - antes;
+        antes = ahora;
+        // Más de 1 s es una pausa (pestaña oculta, equipo suspendido), no un fotograma lento
+        if (t > 0 && t < 1000) { total++; if (t > 40) lentos++; }
+        if (total === 60) {
+          muestrasLentas = lentos >= 15 ? muestrasLentas + 1 : 0;
+          total = lentos = 0;
+          if (muestrasLentas === 2) {
+            apagado = true;
+            try { sessionStorage.setItem(CLAVE, '1'); } catch (e) { /* sin almacenamiento */ }
+            raiz.classList.add('sin-desenfoque');
+          }
+        }
+        if (!apagado && performance.now() - ultimoScroll < 200) requestAnimationFrame(fotograma); else midiendo = false;
+      }
+      window.addEventListener('scroll', function () {
+        ultimoScroll = performance.now();
+        if (midiendo || apagado || !hayVidrio()) return;
+        midiendo = true; antes = ultimoScroll;
+        requestAnimationFrame(fotograma);
+      }, { passive: true });
+    })();
+  </script>
 </head>
 <body>
   <header class="nav" id="nav">
