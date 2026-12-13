@@ -23,10 +23,26 @@
       --petroleo: #123B50; --petroleo-700: #1A4E69; --petroleo-100: #E1ECF1; --ambar: #E99A43; --ambar-700: #9A5A14;
       --dorado: #F4C95D; --crema: #F7F4ED; --crema-2: #EFEAE0; --ink: #1B2A33; --muted: #5B6770; --line: #E6E0D3;
       --serif: "Cormorant Garamond", Georgia, serif;
+      /* Liquid Glass: mismos nombres y valores que sisifo/styles.css. El sitio es solo de tema claro */
+      color-scheme: only light;
+      --bg: #EDE6D8; --muted: #3E4C55; --ambar-texto: #7A450C;
+      --vidrio-fondo: rgba(255, 255, 255, .42); --vidrio-fondo-fuerte: rgba(255, 255, 255, .75);
+      --vidrio-borde: rgba(255, 255, 255, .7); --vidrio-brillo: rgba(255, 255, 255, .9);
+      --vidrio-linea: rgba(18, 59, 80, .08); --vidrio-borde-solido: var(--line);
+      --vidrio-solido: rgba(250, 248, 243, .97);
+      --vidrio-sombra: 0 8px 28px rgba(18, 59, 80, .14);
+      --vidrio-radio: 22px;
+      --fondo-ambar: rgba(233, 154, 67, .45); --fondo-petroleo: rgba(36, 98, 127, .22);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--crema); color: var(--ink); font: 400 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body { margin: 0; color: var(--ink); font: 400 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+    /* Fondo: brillos ámbar y petróleo, fijos detrás de todo */
+    body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(circle at 88% 6%, var(--fondo-ambar) 0, transparent 44%),
+        radial-gradient(circle at 4% 48%, var(--fondo-petroleo) 0, transparent 46%),
+        radial-gradient(circle at 92% 92%, var(--fondo-ambar) 0, transparent 40%); }
     a { color: var(--petroleo-700); }
     .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
     :focus-visible { outline: 3px solid var(--ambar); outline-offset: 2px; border-radius: 6px; }
@@ -61,26 +77,31 @@
     .hero .logo-grande { justify-self: center; width: min(420px, 82vw); height: auto; }
 
     section { padding: 72px 0; }
-    section.alterna { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    section.alterna { background: rgba(255, 255, 255, .22); border-top: 1px solid var(--vidrio-linea); border-bottom: 1px solid var(--vidrio-linea); }
     .titulo-sec { max-width: 640px; margin-bottom: 36px; }
-    .titulo-sec .eti { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 700; color: var(--ambar-700); }
+    .titulo-sec .eti { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 700; color: var(--ambar-texto); }
     .titulo-sec h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.15; letter-spacing: -.02em; margin: 8px 0 12px; color: var(--petroleo); }
     .titulo-sec p { color: var(--muted); margin: 0; font-size: 1.05rem; }
 
-    .rejilla { display: grid; gap: 16px; }
+    /* Superficie compartida: el desenfoque va solo aquí, nunca en cada tarjeta.
+       Va escrito sin variables porque Safari no las acepta en -webkit-backdrop-filter */
+    .panel { background: var(--vidrio-fondo); border: 1px solid var(--vidrio-borde); border-radius: var(--vidrio-radio); padding: 10px;
+      box-shadow: inset 0 1px 0 var(--vidrio-brillo), var(--vidrio-sombra);
+      -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%); }
+
+    .rejilla { display: grid; gap: 10px; }
     @media (min-width: 640px) { .rejilla { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 980px) { .rejilla { grid-template-columns: repeat(3, 1fr); } }
-    .tarjeta { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
-    section.alterna .tarjeta { background: var(--crema); }
+    .tarjeta { background: var(--vidrio-fondo-fuerte); border: 1px solid var(--vidrio-borde); border-radius: 14px; padding: 22px; }
     .tarjeta .ico { width: 44px; height: 44px; border-radius: 11px; background: var(--petroleo-100); color: var(--petroleo-700); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
     .tarjeta .ico svg { width: 22px; height: 22px; }
     .tarjeta h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--petroleo); }
     .tarjeta p { margin: 0; color: var(--muted); font-size: .97rem; }
 
-    .pasos { counter-reset: paso; display: grid; gap: 16px; }
+    .pasos { counter-reset: paso; display: grid; gap: 10px; }
     @media (min-width: 900px) { .pasos { grid-template-columns: repeat(4, 1fr); } }
-    .paso { position: relative; padding: 22px 20px 20px; border-left: 3px solid var(--ambar); background: #fff; border-radius: 0 12px 12px 0; }
-    .paso::before { counter-increment: paso; content: counter(paso); font-weight: 800; color: var(--ambar-700); font-size: 13px; letter-spacing: .1em; display: block; margin-bottom: 6px; }
+    .paso { position: relative; padding: 22px 20px 20px; background: var(--vidrio-fondo-fuerte); border: 1px solid var(--vidrio-borde); border-left: 3px solid var(--ambar); border-radius: 14px; }
+    .paso::before { counter-increment: paso; content: counter(paso); font-weight: 800; color: var(--ambar-texto); font-size: 13px; letter-spacing: .1em; display: block; margin-bottom: 6px; }
     .paso h3 { margin: 0 0 4px; font-size: 1rem; color: var(--petroleo); }
     .paso p { margin: 0; color: var(--muted); font-size: .95rem; }
 
@@ -92,16 +113,17 @@
     .lista-priv { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
     .lista-priv li { display: flex; gap: 12px; align-items: flex-start; }
     .lista-priv li svg { flex: none; width: 22px; height: 22px; color: #1F7A55; margin-top: 2px; }
-    .dos-col { display: grid; gap: 28px; }
+    .dos-col { display: grid; gap: 18px; }
+    .dos-col > :first-child { padding: 14px 14px 8px; }
     @media (min-width: 900px) { .dos-col { grid-template-columns: 1fr 1fr; } }
-    .caja { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+    .caja { background: var(--vidrio-fondo-fuerte); border: 1px solid var(--vidrio-borde); border-radius: 14px; padding: 24px; }
     .caja h3 { margin: 0 0 8px; color: var(--petroleo); }
     .caja p { color: var(--muted); margin: 0 0 10px; }
     .caja ol { color: var(--ink); padding-left: 20px; margin: 0 0 10px; }
 
-    .precios { display: grid; gap: 16px; max-width: 860px; }
+    .precios { display: grid; gap: 10px; max-width: 860px; }
     @media (min-width: 760px) { .precios { grid-template-columns: repeat(3, 1fr); } }
-    .plan { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; }
+    .plan { background: var(--vidrio-fondo-fuerte); border: 1px solid var(--vidrio-borde); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; }
     .plan.destacado { border: 2px solid var(--ambar); }
     .plan h3 { margin: 0 0 4px; color: var(--petroleo); font-size: 1.05rem; }
     .plan .monto { font-size: 2.2rem; font-weight: 750; color: var(--petroleo); letter-spacing: -.02em; margin: 6px 0 0; }
@@ -124,6 +146,15 @@
     footer .marca img { width: 34px; }
     footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: auto; }
     footer a { color: var(--muted); }
+
+    /* Sin desenfoque: superficie casi opaca y bordes visibles. La clase .sin-desenfoque va en <html> */
+    html.sin-desenfoque .panel { background: var(--vidrio-solido); border-color: var(--vidrio-borde-solido); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    html.sin-desenfoque { --vidrio-borde: var(--line); }
+    html.sin-desenfoque .plan.destacado { border-color: var(--ambar); }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      :root { --vidrio-borde: var(--line); }
+      .panel { background: var(--vidrio-solido); }
+    }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
   </style>
 </head>
@@ -164,7 +195,7 @@
           <h2>Todo lo que registras en la libreta, sin hacer cuentas.</h2>
           <p>Capturas una vez y Sísifo calcula lo demás con los porcentajes que tú decides.</p>
         </div>
-        <div class="rejilla">
+        <div class="rejilla panel">
           <div class="tarjeta"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></div><h3>Pasar lista en segundos</h3><p>Asistió, faltó, retardo o justificada con un toque por alumno. Marca los días sin clase y consulta el historial.</p></div>
           <div class="tarjeta"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><h3>Trabajos y entregas</h3><p>Registra cada actividad por materia y quién entregó, completo o a medias.</p></div>
           <div class="tarjeta"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></div><h3>Exámenes y disciplina</h3><p>Aciertos de exámenes diagnósticos y trimestrales, puntos de disciplina y los conceptos extra que uses.</p></div>
@@ -184,7 +215,7 @@
           <span class="eti">Cómo empezar</span>
           <h2>Listo en una tarde.</h2>
         </div>
-        <div class="pasos">
+        <div class="pasos panel">
           <div class="paso"><h3>Crea tu cuenta</h3><p>Con tu nombre y tu correo. Te mandamos un enlace para confirmarlo.</p></div>
           <div class="paso"><h3>Arma tu grupo</h3><p>Grado, grupo, ciclo escolar y tu escuela del catálogo de la SEP.</p></div>
           <div class="paso"><h3>Pega tu lista</h3><p>Copia los nombres de tus alumnos y pégalos de una vez.</p></div>
@@ -208,7 +239,7 @@
           <h2>Pruébala gratis un mes. Después, tú eliges cómo pagar.</h2>
           <p>Todas las funciones en todos los planes, sin límite de grupos ni de alumnos. Precios en pesos mexicanos, IVA incluido.</p>
         </div>
-        <div class="precios">
+        <div class="precios panel">
           <div class="plan">
             <h3>Prueba gratis</h3>
             <p class="monto">$0 <small>30 días</small></p>
@@ -230,7 +261,8 @@
     </section>
 
     <section id="privacidad" class="alterna">
-      <div class="wrap dos-col">
+      <div class="wrap">
+        <div class="dos-col panel">
         <div>
           <div class="titulo-sec" style="margin-bottom:20px">
             <span class="eti">Privacidad</span>
@@ -253,6 +285,7 @@
             <li>Toca <b>Borrar mi cuenta</b> y escribe BORRAR para confirmar.</li>
           </ol>
           <p>Se borran tu cuenta, tus grupos con sus alumnos, asistencias y calificaciones, y los accesos de tus suplentes. No se puede deshacer. Si no puedes entrar, escríbenos al correo de contacto y lo hacemos por ti.</p>
+        </div>
         </div>
       </div>
     </section>
