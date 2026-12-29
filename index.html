@@ -168,6 +168,8 @@
       header.nav, .panel { background: var(--vidrio-solido); }
       .btn.borde { background: #fff; }
     }
+    .franja-reco { background: var(--petroleo); color: #fff; text-align: center; padding: 10px 20px; font-weight: 600; }
+    .franja-reco[hidden], .btn[hidden] { display: none; }
     @media (prefers-reduced-transparency: reduce), (prefers-reduced-motion: reduce) {
       :root { --vidrio-borde: var(--line); --boton-borde: var(--line); --boton-brillo: transparent; --boton-sombra: 0 0 transparent; }
       header.nav, .panel { background: var(--vidrio-solido); -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -215,6 +217,7 @@
   </script>
 </head>
 <body>
+  <div class="franja-reco" id="franja-reco" role="status" hidden>Te recomendó una compañera: prueba Sísifo gratis 1 mes.</div>
   <header class="nav" id="nav">
     <div class="wrap">
       <a class="marca" href="#inicio" aria-label="Sísifo, inicio"><img src="https://app.sisifo.mx/marca/isotipo.webp" alt="" width="44" height="29"><span>SÍSIFO</span></a>
@@ -353,6 +356,7 @@
         <div class="acciones">
           <a class="btn acento" href="https://app.sisifo.mx/">Crear mi cuenta</a>
           <a class="btn principal" href="https://app.sisifo.mx/">Ya tengo cuenta: entrar</a>
+          <a class="btn borde" id="whatsapp" href="#" hidden>Escríbenos por WhatsApp</a>
           <a class="insignia-tienda" href="https://apps.apple.com/mx/app/s%C3%ADsifo/id6844262561"><img src="marca/app-store-es-mx.svg" alt="Descárgalo en el App Store" width="138" height="46"></a>
         </div>
       </div>
@@ -374,6 +378,20 @@
   </footer>
   <script>
     (function () { var n = document.getElementById('nav'); var f = function () { n.classList.toggle('sombra', window.scrollY > 8); }; window.addEventListener('scroll', f, { passive: true }); f(); })();
+  </script>
+  <script>
+    /* Recomendación: ?r=CODIGO (6 caracteres) pasa a todos los enlaces a app.sisifo.mx. Sin cookies ni almacenamiento. */
+    (function () {
+      var WHATSAPP = ''; // número con lada, solo dígitos (52…); vacío = botón oculto
+      if (WHATSAPP) { var w = document.getElementById('whatsapp'); w.href = 'https://wa.me/' + WHATSAPP; w.hidden = false; }
+      var r = (new URLSearchParams(location.search).get('r') || '').toUpperCase().replace(/[\s-]/g, '');
+      if (!/^[A-HJ-NP-Z2-9]{6}$/.test(r)) return;
+      document.getElementById('franja-reco').hidden = false;
+      document.querySelectorAll('a[href^="https://app.sisifo.mx/"]').forEach(function (a) {
+        if (/\.(html|png|webp|woff2)$/.test(a.getAttribute('href'))) return;
+        a.href = 'https://app.sisifo.mx/?r=' + r;
+      });
+    })();
   </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a6732f966657443b91774de57e81353e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

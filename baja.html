@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dejar de recibir correos · Sísifo</title>
+  <meta name="theme-color" content="#123B50">
+  <link rel="icon" href="https://app.sisifo.mx/marca/favicon-32.png" type="image/png" sizes="32x32">
+  <style>
+    @font-face { font-family: "Inter"; src: url("https://app.sisifo.mx/fuentes/inter-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+    :root { --petroleo: #123B50; --petroleo-700: #1A4E69; --ambar: #E99A43; --crema: #F7F4ED; --ink: #1B2A33; --muted: #5B6770; --line: #E6E0D3; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--crema); color: var(--ink); font: 400 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: var(--petroleo-700); }
+    header { border-bottom: 1px solid var(--line); background: #fff; }
+    .wrap { max-width: 520px; margin: 0 auto; padding: 0 20px; }
+    header .wrap { display: flex; align-items: center; height: 60px; max-width: 780px; }
+    .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--petroleo); font-weight: 800; letter-spacing: .14em; font-size: 15px; }
+    .marca img { width: 40px; height: auto; }
+    main { padding: 48px 0 60px; }
+    .caja { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px 24px; text-align: center; }
+    h1 { color: var(--petroleo); font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 10px; }
+    p { margin: 0 0 18px; }
+    button { min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--petroleo); color: #fff; font: 600 16px Inter, system-ui, sans-serif; cursor: pointer; }
+    button:hover { background: var(--petroleo-700); }
+    button:disabled { opacity: .6; cursor: default; }
+    :focus-visible { outline: 3px solid var(--ambar); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><a class="marca" href="/"><img src="https://app.sisifo.mx/marca/isotipo.webp" alt="" width="40" height="26"><span>SÍSIFO</span></a></div></header>
+  <main>
+    <div class="wrap">
+      <div class="caja" aria-live="polite">
+        <div id="pregunta" hidden>
+          <h1>Dejar de recibir correos</h1>
+          <p>Si quieres, ya no te mandaremos estos correos de Sísifo. Los avisos de tu cuenta y de tu suscripción sí seguirán llegando.</p>
+          <button type="button" id="boton">Ya no quiero recibir estos correos</button>
+        </div>
+        <div id="listo" hidden>
+          <h1>Listo</h1>
+          <p>Listo, ya no te mandaremos estos correos.</p>
+        </div>
+        <div id="error" hidden>
+          <h1>No pudimos darte de baja</h1>
+          <p id="error-texto">Ese enlace ya no funciona, escríbenos a <a href="mailto:soporte@sisifo.mx">soporte@sisifo.mx</a>.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var URL_CORREOS = 'https://kbxgwvkmbhvgqccdrcqd.supabase.co/functions/v1/correos';
+      var t = new URLSearchParams(location.search).get('t');
+      var $ = function (id) { return document.getElementById(id); };
+      function ver(cual) { ['pregunta', 'listo', 'error'].forEach(function (id) { $(id).hidden = id !== cual; }); }
+      if (!t) { ver('error'); return; }
+      ver('pregunta');
+      $('boton').addEventListener('click', function () {
+        var b = $('boton');
+        b.disabled = true;
+        fetch(URL_CORREOS, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ baja: t }) })
+          .then(function (r) { if (!r.ok) throw new Error('baja'); ver('listo'); })
+          .catch(function () { ver('error'); });
+      });
+    })();
+  </script>
+</body>
+</html>
